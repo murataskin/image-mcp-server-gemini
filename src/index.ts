@@ -106,7 +106,7 @@ class ImageAnalysisServer {
       tools: [
         {
           name: 'analyze_image',
-          description: 'Receives one or more image URLs and analyzes the image contents using Flash 2.0. Can analyze relationships between multiple images.',
+          description: 'Receives one or more image URLs and analyzes the image contents using Gemini 2.5 Flash Lite. Can analyze relationships between multiple images.',
           inputSchema: {
             type: 'object',
             properties: {
@@ -128,7 +128,7 @@ class ImageAnalysisServer {
         // --- Tool Definition for Paths ---
         {
           name: 'analyze_image_from_path',
-          description: 'Loads one or more images from local file paths and analyzes their contents using Flash 2.0. Can analyze relationships between multiple images. Provide valid paths for the server environment.',
+          description: 'Loads one or more images from local file paths and analyzes their contents using Gemini 2.5 Flash Lite. Can analyze relationships between multiple images. Provide valid paths for the server environment.',
           inputSchema: {
             type: 'object',
             properties: {
@@ -151,7 +151,7 @@ class ImageAnalysisServer {
         // --- Video Tool Definitions ---
         {
           name: 'analyze_video',
-          description: 'Downloads videos from URLs, analyzes content using Gemini 2.0 Flash. Best for small videos (<20MB). Can analyze multiple videos together.',
+          description: 'Downloads videos from URLs, analyzes content using Gemini 2.5 Flash Lite. Best for small videos (<20MB). Can analyze multiple videos together.',
           inputSchema: {
             type: 'object',
             properties: {
@@ -170,7 +170,7 @@ class ImageAnalysisServer {
         },
         {
           name: 'analyze_video_from_path',
-            description: 'Loads videos from local paths, analyzes content using Gemini 2.0 Flash. Best for small videos (<20MB). Can analyze multiple videos together.',
+            description: 'Loads videos from local paths, analyzes content using Gemini 2.5 Flash Lite. Best for small videos (<20MB). Can analyze multiple videos together.',
           inputSchema: {
             type: 'object',
             properties: {
@@ -189,7 +189,7 @@ class ImageAnalysisServer {
         },
         {
           name: 'analyze_youtube_video',
-            description: 'Analyzes a video directly from a YouTube URL using Gemini 2.0 Flash.', // Updated description
+            description: 'Analyzes a video directly from a YouTube URL using Gemini 2.5 Flash Lite.', // Updated description
           inputSchema: {
             type: 'object',
             properties: {
@@ -375,13 +375,13 @@ class ImageAnalysisServer {
     });
   }
 
-  // Method to analyze images with Gemini Flash 2.0 using Native SDK
+  // Method to analyze images with Gemini 2.5 Flash Lite using Native SDK
   private async analyzeImageWithGemini(
     imageSources: Array<{ type: 'url', data: string } | { type: 'base64', data: string, mimeType: string }>,
     promptText: string = 'Analyze the image content in detail and provide an explanation in English.' // Default prompt
   ): Promise<string> {
     try {
-      const model = genAI.getGenerativeModel({ model: "gemini-2.0-flash" }); // Using 2.0 flash
+      const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash-lite" }); // Using gemini-2.5-flash-lite
 
       const imageParts: Part[] = [];
 
@@ -469,7 +469,7 @@ class ImageAnalysisServer {
     }
   }
 
-  // Method to analyze videos with Gemini 2.0 Flash using Native SDK
+  // Method to analyze videos with Gemini 2.5 Flash Lite using Native SDK
   private async analyzeVideoWithGemini(
     videoSources: Array<
       | { type: 'url', data: string }
@@ -484,7 +484,7 @@ class ImageAnalysisServer {
     }
 
     try {
-      const model = genAI.getGenerativeModel({ model: "gemini-2.0-flash" });
+      const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash-lite" });
       const videoParts: Part[] = [];
 
       // Official Gemini Supported Video MIME types

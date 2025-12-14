@@ -13,7 +13,7 @@ const openai = new OpenAI({
 });
 
 const response = await openai.chat.completions.create({
-    model: "gemini-2.0-flash",
+    model: "gemini-2.5-flash-lite",
     messages: [
         { role: "system", content: "You are a helpful assistant." },
         {
@@ -31,7 +31,7 @@ What changed? Just three lines!
 
     base_url="https://generativelanguage.googleapis.com/v1beta/openai/": This tells the OpenAI library to send requests to the Gemini API endpoint instead of the standard OpenAI one.
 
-    model="gemini-2.0-flash": We're specifying the powerful and efficient gemini-2.0-flash model.
+    model="gemini-2.5-flash-lite": We're specifying the powerful and efficient gemini-2.5-flash-lite model.
 
 List models
 
@@ -71,7 +71,7 @@ const openai = new OpenAI({
 });
 
 async function main() {
-  const model = await openai.models.retrieve("gemini-2.0-flash");
+  const model = await openai.models.retrieve("gemini-2.5-flash-lite");
   console.log(model.id);
 }
 
@@ -93,7 +93,7 @@ const openai = new OpenAI({
 
 async function main() {
   const completion = await openai.chat.completions.create({
-    model: "gemini-2.0-flash",
+    model: "gemini-2.5-flash-lite",
     messages: [
       {"role": "system", "content": "You are a helpful assistant."},
       {"role": "user", "content": "Hello!"}
@@ -146,7 +146,7 @@ async function main() {
   ];
 
   const response = await openai.chat.completions.create({
-    model: "gemini-2.0-flash",
+    model: "gemini-2.5-flash-lite",
     messages: messages,
     tools: tools,
     tool_choice: "auto",
@@ -206,7 +206,7 @@ async function main() {
 
   try {
     const response = await openai.chat.completions.create({
-      model: "gemini-2.0-flash",
+      model: "gemini-2.5-flash-lite",
       messages: messages,
     });
 
@@ -268,7 +268,7 @@ const base64Audio = Buffer.from(audioFile).toString("base64");
 
 async function main() {
   const response = await client.chat.completions.create({
-    model: "gemini-2.0-flash",
+    model: "gemini-2.5-flash-lite",
     messages: [
       {
         role: "user",
@@ -316,7 +316,7 @@ const CalendarEvent = z.object({
 });
 
 const completion = await openai.beta.chat.completions.parse({
-  model: "gemini-2.0-flash",
+  model: "gemini-2.5-flash-lite",
   messages: [
     { role: "system", content: "Extract the event information." },
     { role: "user", content: "John and Susan are going to an AI conference on Friday" },

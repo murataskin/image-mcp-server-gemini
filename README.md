@@ -5,7 +5,7 @@
 
 
 [![smithery badge](https://smithery.ai/badge/@Rentapad/image-mcp-server-gemini)](https://smithery.ai/server/@Rentapad/image-mcp-server-gemini)
-An MCP server that receives image/video URLs or local file paths and analyzes their content using the Gemini 2.0 Flash model.(forked from github.com/champierre/image-mcp-server)
+An MCP server that receives image/video URLs or local file paths and analyzes their content using the Gemini 2.5 Flash Lite model.(forked from github.com/champierre/image-mcp-server)
 
 ## Features
 
@@ -13,7 +13,7 @@ An MCP server that receives image/video URLs or local file paths and analyzes th
 - Analyzes videos directly from YouTube URLs.
 - Can analyze relationships between multiple images or videos provided together.
 - Supports optional text prompts to guide the analysis.
-- High-precision recognition and description using the Gemini 2.0 Flash model.
+- High-precision recognition and description using the Gemini 2.5 Flash Lite model.
 - URL validity checking and local file loading with Base64 encoding.
 - Basic security checks for local file paths.
 - Handles various image and video MIME types (see Usage section for details).

@@ -31,7 +31,7 @@ async function analyzeImageWithGemini(
     promptText: string = 'Analyze the image content in detail and provide an explanation in English.'
   ): Promise<string> {
     try {
-      const model = genAI.getGenerativeModel({ model: "gemini-2.0-flash" });
+      const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash-lite" });
       const imageParts: Part[] = [];
       await Promise.all(imageSources.map(async (source) => {
         let base64String: string;
@@ -90,7 +90,7 @@ async function analyzeVideoWithGemini(
   ): Promise<string> {
     if (!Array.isArray(videoSources) || videoSources.length === 0) throw new Error("No video sources.");
     try {
-      const model = genAI.getGenerativeModel({ model: "gemini-2.0-flash" });
+      const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash-lite" });
       const videoParts: Part[] = [];
       await Promise.all(videoSources.map(async (source, index) => {
         if (source.type === 'youtube') {
